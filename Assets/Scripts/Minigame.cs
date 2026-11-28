@@ -12,6 +12,11 @@ public abstract class Minigame : MonoBehaviour
     private void Awake()
     {
         inputActions = new InputSystem_Actions();
+
+        if(inputActions == null )
+        {
+            Debug.LogWarning("Input actions not found");
+        }
     }
 
     protected virtual void OnEnable()
@@ -27,8 +32,17 @@ public abstract class Minigame : MonoBehaviour
     // Shared input callback
     private void Interact(InputAction.CallbackContext context)
     {
-        if (!IsActive || IsComplete)
+        if (!context.performed)
+        {
+            Debug.Log("context not performed");
             return;
+        }
+
+        if (!IsActive || IsComplete)
+        {
+            Debug.Log("Either Not active, or already complete");
+            return; 
+        }
 
         OnInteract();
     }
@@ -48,6 +62,8 @@ public abstract class Minigame : MonoBehaviour
     public virtual void StartMinigame()
     {
         IsActive = true;
+
+        Debug.Log("Minigame Active");
     }
 
     public virtual void EndMinigame()
