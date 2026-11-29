@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -21,28 +20,46 @@ public abstract class Minigame : MonoBehaviour
 
     protected virtual void OnEnable()
     {
-        inputActions.Player.Interact.performed += Interact;
+        if(inputActions  != null)
+        {
+            inputActions.Enable();
+            inputActions.Player.Interact.performed += Interact;
+        }
+
     }
 
     protected virtual void OnDisable()
     {
-        inputActions.Player.Interact.performed -= Interact;
+        if (inputActions != null)
+        {
+            inputActions.Disable();
+            inputActions.Player.Interact.performed -= Interact;
+        }
+    }
+
+    private void OnDestroy()
+    {
+        inputActions.Dispose();
     }
 
     // Shared input callback
     private void Interact(InputAction.CallbackContext context)
     {
+        Debug.Log("Interact: entered the function");
+
         if (!context.performed)
         {
-            Debug.Log("context not performed");
+            Debug.Log("Interact: context not performed");
             return;
         }
 
         if (!IsActive || IsComplete)
         {
-            Debug.Log("Either Not active, or already complete");
+            Debug.Log("Interact: Either Not active, or already complete");
             return; 
         }
+
+        Debug.Log("Interact: passed the return checks");
 
         OnInteract();
     }
