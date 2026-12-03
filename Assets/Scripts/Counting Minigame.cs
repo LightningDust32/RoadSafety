@@ -3,6 +3,7 @@ using UnityEngine;
 public class CountingMinigame : Minigame
 {
     private int count;
+    float timer = 0;
 
     private void Start()
     {
@@ -22,5 +23,22 @@ public class CountingMinigame : Minigame
         base.ResetMinigame();
 
         count = 0;
+    }
+
+    private void Update()
+    {
+        timer = timer + 1 * Time.deltaTime;
+
+        if(timer >= duration)
+        {
+            CompleteMinigame();
+        }
+    }
+
+    public override void CompleteMinigame()
+    {
+        base.CompleteMinigame();
+
+        UIManager.instance.ShowEndScreen();
     }
 }

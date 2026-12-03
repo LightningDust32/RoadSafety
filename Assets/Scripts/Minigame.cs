@@ -8,6 +8,8 @@ public abstract class Minigame : MonoBehaviour
     public bool IsActive { get; private set; }
     public bool IsComplete { get; private set; }
 
+    [SerializeField] public float duration;
+
     private void Awake()
     {
         inputActions = new InputSystem_Actions();
