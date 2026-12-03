@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 6026645096354400843}
   - component: {fileID: 5243959907768509858}
   - component: {fileID: 6486919622060436895}
+  - component: {fileID: -7906429183904139414}
   m_Layer: 0
   m_Name: RedClown
   m_TagString: Untagged
@@ -151,3 +152,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Wander
   floor: {fileID: 0}
+--- !u!114 &-7906429183904139414
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1600963619693326600}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d021fb8c0a619464aacfa61e6d4c43f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ClownBehaviour
+  minWanderTime: 3
+  maxWanderTime: 8
+  jumpHeight: 1.5
+  jumpTime: 0.4
