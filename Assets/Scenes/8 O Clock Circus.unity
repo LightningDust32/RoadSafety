@@ -3008,7 +3008,7 @@ GameObject:
   - component: {fileID: 1137040202}
   - component: {fileID: 1137040206}
   m_Layer: 3
-  m_Name: Cylinder
+  m_Name: Circus floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
