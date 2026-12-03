@@ -1053,6 +1053,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 963cb32bdb2c08640a0382917996a0e5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CountingMinigame
+  duration: 0
+  gameExtras: {fileID: 0}
 --- !u!4 &1178433319
 Transform:
   m_ObjectHideFlags: 0
@@ -1203,7 +1205,7 @@ GameObject:
   - component: {fileID: 1743705852}
   - component: {fileID: 1743705851}
   - component: {fileID: 1743705850}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1229,7 +1231,7 @@ MonoBehaviour:
   m_Center: {x: 0, y: 2, z: 0}
   m_LayerMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 8
   m_UseGeometry: 0
   m_DefaultArea: 0
   m_GenerateLinks: 0

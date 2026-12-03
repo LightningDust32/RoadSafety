@@ -101,4 +101,9 @@ public abstract class Minigame : MonoBehaviour
         IsActive = false;
         IsComplete = false;
     }
+
+    public float GetDuration()
+    {
+        return duration;
+    }
 }

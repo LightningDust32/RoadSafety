@@ -5,6 +5,8 @@ public class CountingMinigame : Minigame
     private int count;
     float timer = 0;
 
+    [SerializeField] Details gameExtras;
+
     private void Start()
     {
         base.Initialise();
@@ -29,6 +31,17 @@ public class CountingMinigame : Minigame
     {
         timer = timer + 1 * Time.deltaTime;
 
+        if(timer > duration / 2 && gameExtras.GetDistractionActive() == false)
+        {
+            gameExtras.ActivateDistraction();
+            gameExtras.ActivateColour();
+        }
+
+        if(timer > duration / 1.5 && gameExtras.GetOtherActive() == false)
+        {
+            gameExtras.ActivateOther();
+        }
+
         if(timer >= duration)
         {
             CompleteMinigame();
@@ -40,5 +53,10 @@ public class CountingMinigame : Minigame
         base.CompleteMinigame();
 
         UIManager.instance.ShowEndScreen();
+    }
+
+    public float GetTime()
+    {
+        return timer;
     }
 }
