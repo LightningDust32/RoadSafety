@@ -5,6 +5,7 @@ public class Details : MonoBehaviour
     [SerializeField] GameObject distraction;
     [SerializeField] GameObject target;
     [SerializeField] GameObject colourObject;
+    [SerializeField] Material backgroundColour;
     [SerializeField] GameObject otherObject;
 
     bool distractionActive = false;
@@ -38,6 +39,7 @@ public class Details : MonoBehaviour
         }
 
         // Fade colour object from one to another background blue down to zero, then green up to 100 fades between magenta to red to orange
+
 
 
     }

@@ -842,7 +842,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: be88e38a55bc46b459dac930e19d97b9, type: 2}
+  - {fileID: 2100000, guid: 6c7b71d93eae73947803166919402e76, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1790,6 +1790,7 @@ MonoBehaviour:
   distraction: {fileID: 0}
   target: {fileID: 1745027625}
   colourObject: {fileID: 1137040201}
+  backgroundColour: {fileID: 2100000, guid: 6c7b71d93eae73947803166919402e76, type: 2}
   otherObject: {fileID: 0}
 --- !u!1001 &1461390598
 PrefabInstance:
