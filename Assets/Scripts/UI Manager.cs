@@ -5,10 +5,14 @@ using UnityEngine.UI;
 
 public class UIManager : MonoBehaviour
 {
-    [SerializeField] string fact;
+    [SerializeField] string question;
+    [SerializeField] string lesson;
+
     [SerializeField] TMP_Text textbox;
     [SerializeField] TMP_Text resultBox;
+    [SerializeField] TMP_Text lessonBox;
     [SerializeField] GameObject endScreen;
+    [SerializeField] GameObject questionScreen;
     [SerializeField] GameObject lessonScreen;
     [SerializeField] float delay = 5f;
 
@@ -33,9 +37,9 @@ public class UIManager : MonoBehaviour
         {
             timer += 1 * Time.deltaTime;
 
-            if(timer >= delay && lessonScreen.activeInHierarchy == false)
+            if(timer >= delay && questionScreen.activeInHierarchy == false)
             {
-                lessonScreen.SetActive(true);
+                questionScreen.SetActive(true);
             }
         }
     }
@@ -44,7 +48,7 @@ public class UIManager : MonoBehaviour
     {
         Time.timeScale = 0f;
 
-        textbox.text = fact;
+        textbox.text = question;
         endScreen.SetActive(true);
     }
 
@@ -52,10 +56,18 @@ public class UIManager : MonoBehaviour
     {
         //Time.timeScale = 0f;
 
-        textbox.text = fact;
+        textbox.text = question;
         endScreen.SetActive(true);
 
         resultBox.text = "You counted: " + results + " jumps.";
+    }
+
+    public void ShowLearningScreen()
+    {
+        endScreen.SetActive(false);
+        lessonScreen.SetActive(true);
+
+        lessonBox.text = lesson;
     }
 
     public void Reload()
