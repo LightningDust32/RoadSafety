@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class UIManager : MonoBehaviour
@@ -8,8 +9,12 @@ public class UIManager : MonoBehaviour
     [SerializeField] TMP_Text textbox;
     [SerializeField] TMP_Text resultBox;
     [SerializeField] GameObject endScreen;
+    [SerializeField] GameObject lessonScreen;
+    [SerializeField] float delay = 5f;
 
     public static UIManager instance;
+
+    private float timer;
 
     private void Awake()
     {
@@ -20,6 +25,18 @@ public class UIManager : MonoBehaviour
         else
         {
             Destroy(gameObject);
+        }
+    }
+    private void Update()
+    {
+        if(endScreen.activeInHierarchy)
+        {
+            timer += 1 * Time.deltaTime;
+
+            if(timer >= delay && lessonScreen.activeInHierarchy == false)
+            {
+                lessonScreen.SetActive(true);
+            }
         }
     }
 
@@ -33,11 +50,16 @@ public class UIManager : MonoBehaviour
 
     public void ShowEndScreen(int results)
     {
-        Time.timeScale = 0f;
+        //Time.timeScale = 0f;
 
         textbox.text = fact;
         endScreen.SetActive(true);
 
         resultBox.text = "You counted: " + results + " jumps.";
+    }
+
+    public void Reload()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 }
