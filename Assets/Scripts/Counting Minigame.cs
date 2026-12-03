@@ -52,7 +52,7 @@ public class CountingMinigame : Minigame
     {
         base.CompleteMinigame();
 
-        UIManager.instance.ShowEndScreen();
+        UIManager.instance.ShowEndScreen(count);
     }
 
     public float GetTime()

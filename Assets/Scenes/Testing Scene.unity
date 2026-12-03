@@ -1743,7 +1743,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 963cb32bdb2c08640a0382917996a0e5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CountingMinigame
-  duration: 120
+  duration: 20
   gameExtras: {fileID: 1178433321}
 --- !u!4 &1178433319
 Transform:
@@ -1774,6 +1774,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIManager
   fact: Did you notice the ball rolling by? How about the background changing colours?
   textbox: {fileID: 505884858}
+  resultBox: {fileID: 1576813452}
   endScreen: {fileID: 299930425}
 --- !u!114 &1178433321
 MonoBehaviour:
@@ -1789,7 +1790,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Details
   distraction: {fileID: 267930068}
   target: {fileID: 1745027625}
-  distractionSpeed: 2
+  distractionSpeed: 5
   backgroundColour: {fileID: 2100000, guid: 6c7b71d93eae73947803166919402e76, type: 2}
   otherObject: {fileID: 0}
 --- !u!1001 &1461390598

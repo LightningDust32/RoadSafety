@@ -20,11 +20,23 @@ public class Details : MonoBehaviour
 
     float colourProgress = 0f;
 
+    Color baseColour;
+
+    private void Awake()
+    {
+        baseColour = backgroundColour.color;
+    }
+
     private void Update()
     {
         MoveDistraction();
         ColourShift();
         OtherChange();
+    }
+
+    private void OnDisable()
+    {
+        backgroundColour.color = baseColour;
     }
 
     private void MoveDistraction()
