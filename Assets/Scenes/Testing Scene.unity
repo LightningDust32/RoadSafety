@@ -1787,9 +1787,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96d2532755dbe054c922395032624b27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Details
-  distraction: {fileID: 0}
+  distraction: {fileID: 267930068}
   target: {fileID: 1745027625}
-  colourObject: {fileID: 1137040201}
+  distractionSpeed: 2
   backgroundColour: {fileID: 2100000, guid: 6c7b71d93eae73947803166919402e76, type: 2}
   otherObject: {fileID: 0}
 --- !u!1001 &1461390598

@@ -2,15 +2,23 @@ using UnityEngine;
 
 public class Details : MonoBehaviour
 {
+    [Header("Distraction")]
     [SerializeField] GameObject distraction;
     [SerializeField] GameObject target;
-    [SerializeField] GameObject colourObject;
+    [SerializeField] float distractionSpeed = 2f;
+
+    [Header("Colour Change")]
     [SerializeField] Material backgroundColour;
+    float colourSpeed = 0.1f;
+
+    [Header("Other")]
     [SerializeField] GameObject otherObject;
 
     bool distractionActive = false;
     bool colourActive = false;
     bool otherActive = false;
+
+    float colourProgress = 0f;
 
     private void Update()
     {
@@ -28,7 +36,7 @@ public class Details : MonoBehaviour
 
         // Move distraction towards target
 
-        
+        distraction.transform.position = Vector3.MoveTowards(distraction.transform.position, target.transform.position, distractionSpeed * Time.deltaTime);
     }
 
     private void ColourShift()
@@ -38,10 +46,30 @@ public class Details : MonoBehaviour
             return;
         }
 
-        // Fade colour object from one to another background blue down to zero, then green up to 100 fades between magenta to red to orange
+        // Fade colour from magenta to red to orange
 
+        colourProgress += colourSpeed * Time.deltaTime;
+        colourProgress = Mathf.Clamp01(colourProgress);
 
+        if (colourProgress >= 1)
+        {
+            return;
+        }
 
+        // Magenta to red (reducing the amount of blue)
+        if (colourProgress <= 0.5f)
+        {
+            float blue = Mathf.Lerp(1f, 0f, colourProgress * 2);
+
+            backgroundColour.color = new Color(1f, 0f, blue);
+        }
+        // Red to orange (increase the amount of green)
+        else
+        {
+            float green = Mathf.Lerp(0f, 0.5f, (colourProgress - 0.5f) * 2);
+
+            backgroundColour.color = new Color(1f, green, 0f);
+        } 
     }
 
     private void OtherChange()
@@ -61,6 +89,7 @@ public class Details : MonoBehaviour
     public void ActivateColour()
     {
         colourActive = true;
+        Debug.Log("colourActive");
     }
 
     public void ActivateOther()
