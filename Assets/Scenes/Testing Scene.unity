@@ -1356,7 +1356,7 @@ MonoBehaviour:
   m_Center: {x: 0, y: 2, z: 0}
   m_LayerMask:
     serializedVersion: 2
-    m_Bits: 8
+    m_Bits: 4294967295
   m_UseGeometry: 0
   m_DefaultArea: 0
   m_GenerateLinks: 0
@@ -1787,7 +1787,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96d2532755dbe054c922395032624b27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Details
-  distracton: {fileID: 267930068}
+  distraction: {fileID: 0}
   target: {fileID: 1745027625}
   colourObject: {fileID: 1137040201}
   otherObject: {fileID: 0}

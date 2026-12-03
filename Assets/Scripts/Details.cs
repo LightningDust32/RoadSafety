@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Details : MonoBehaviour
 {
-    [SerializeField] GameObject distracton;
+    [SerializeField] GameObject distraction;
     [SerializeField] GameObject target;
     [SerializeField] GameObject colourObject;
     [SerializeField] GameObject otherObject;
@@ -26,6 +26,8 @@ public class Details : MonoBehaviour
         }
 
         // Move distraction towards target
+
+        
     }
 
     private void ColourShift()
@@ -35,7 +37,9 @@ public class Details : MonoBehaviour
             return;
         }
 
-        // Fade colour object from one to another
+        // Fade colour object from one to another background blue down to zero, then green up to 100 fades between magenta to red to orange
+
+
     }
 
     private void OtherChange()
