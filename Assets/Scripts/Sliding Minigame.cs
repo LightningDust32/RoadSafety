@@ -1,8 +1,10 @@
+
 using UnityEngine;
 
 public class SlidingMinigame : Minigame
 {
-    float timer = 0;
+    private float timer = 0f;
+    private bool isStopped = false;
 
     private void Start()
     {
@@ -10,20 +12,26 @@ public class SlidingMinigame : Minigame
         base.StartMinigame();
     }
 
-    protected override void OnInteract()
-    {
-
-    }
-
-    public override void ResetMinigame()
-    {
-        base.ResetMinigame();
-
-    }
-
     private void Update()
     {
-        timer = timer + 1 * Time.deltaTime;
+        if (!IsActive || isStopped)
+            return;
+
+        timer += Time.deltaTime;
+    }
+
+    protected override void OnInteract()
+    {
+        // This will be filled when the design for this level is chosen
+    }
+
+    public void StopSliding()
+    {
+        if (!IsActive || isStopped)
+            return;
+
+        isStopped = true;
+        CompleteMinigame();
     }
 
     public override void CompleteMinigame()
@@ -33,8 +41,21 @@ public class SlidingMinigame : Minigame
         UIManager.instance.ShowEndScreen();
     }
 
+    public override void ResetMinigame()
+    {
+        base.ResetMinigame();
+
+        timer = 0f;
+        isStopped = false;
+    }
+
     public float GetTime()
     {
         return timer;
+    }
+
+    public bool StoppedInTime()
+    {
+        return timer <= duration;
     }
 }
