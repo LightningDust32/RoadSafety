@@ -1,9 +1,12 @@
 using UnityEngine;
+using TMPro;
 
 public class CountingMinigame : Minigame
 {
     private int count;
     float timer = 0;
+
+    [SerializeField] private TMP_Text countText;
 
     [SerializeField] Details gameExtras;
 
@@ -17,7 +20,11 @@ public class CountingMinigame : Minigame
     {
         count = count + 1;
 
+        countText.text = "Clowns Counted: " + count;
+
         Debug.Log("Current count: " + count);
+
+        
     }
 
     public override void ResetMinigame()
