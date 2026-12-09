@@ -3,7 +3,16 @@ using UnityEngine;
 
 public class SlidingMinigame : Minigame
 {
+    [Header("Sliding Movement")]
+    [SerializeField] private Transform slidingObject;
+    [SerializeField] private Vector3 slideDirection = Vector3.forward;
+    [SerializeField] private float startingSpeed = 10f;
+    [SerializeField] private float stoppingSpeed = 0f;
+    [SerializeField] private float momentum = 2f;
+
+    private float currentSpeed;
     private float timer = 0f;
+    private bool isBraking = false;
     private bool isStopped = false;
 
     private void Start()
@@ -18,20 +27,59 @@ public class SlidingMinigame : Minigame
             return;
 
         timer += Time.deltaTime;
+
+        MoveObject();
+    }
+
+    private void MoveObject()
+    {
+        if (isBraking)
+        {
+            currentSpeed = Mathf.MoveTowards(currentSpeed, stoppingSpeed, momentum * Time.deltaTime);
+        }
+
+        slidingObject.Translate(slideDirection.normalized * currentSpeed * Time.deltaTime, Space.World);
+
+        if (isBraking && currentSpeed <= stoppingSpeed)
+        {
+            currentSpeed = stoppingSpeed;
+            StopSliding();
+        }
     }
 
     protected override void OnInteract()
     {
-        // This will be filled when the design for this level is chosen
-    }
-
-    public void StopSliding()
-    {
-        if (!IsActive || isStopped)
+        if (isBraking)
             return;
 
+        isBraking = true;
+    }
+
+    private void StopSliding()
+    {
         isStopped = true;
         CompleteMinigame();
+    }
+
+
+    public override void Initialise()
+    {
+        base.Initialise();
+
+        currentSpeed = startingSpeed;
+        timer = 0f;
+        isBraking = false;
+        isStopped = false;
+    }
+
+    public override void ResetMinigame()
+    {
+        base.ResetMinigame();
+
+        currentSpeed = startingSpeed;
+        timer = 0f;
+        isBraking = false;
+        isStopped = false;
     }
 
     public override void CompleteMinigame()
@@ -39,14 +87,6 @@ public class SlidingMinigame : Minigame
         base.CompleteMinigame();
 
         UIManager.instance.ShowEndScreen();
-    }
-
-    public override void ResetMinigame()
-    {
-        base.ResetMinigame();
-
-        timer = 0f;
-        isStopped = false;
     }
 
     public float GetTime()
