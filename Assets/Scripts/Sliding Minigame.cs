@@ -24,7 +24,9 @@ public class SlidingMinigame : Minigame
     private void Update()
     {
         if (!IsActive || isStopped)
-            return;
+        {
+            return; 
+        }
 
         timer += Time.deltaTime;
 

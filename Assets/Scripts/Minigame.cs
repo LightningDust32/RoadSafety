@@ -47,21 +47,15 @@ public abstract class Minigame : MonoBehaviour
     // Shared input callback
     private void Interact(InputAction.CallbackContext context)
     {
-        Debug.Log("Interact: entered the function");
-
         if (!context.performed)
         {
-            Debug.Log("Interact: context not performed");
             return;
         }
 
         if (!IsActive || IsComplete)
         {
-            Debug.Log("Interact: Either Not active, or already complete");
             return; 
         }
-
-        Debug.Log("Interact: passed the return checks");
 
         OnInteract();
     }
@@ -81,8 +75,6 @@ public abstract class Minigame : MonoBehaviour
     public virtual void StartMinigame()
     {
         IsActive = true;
-
-        Debug.Log("Minigame Active");
     }
 
     public virtual void EndMinigame()
