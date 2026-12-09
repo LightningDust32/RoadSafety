@@ -17,8 +17,8 @@ public class SlidingMinigame : Minigame
 
     private void Start()
     {
-        base.Initialise();
-        base.StartMinigame();
+        Initialise();
+        StartMinigame();
     }
 
     private void Update()
