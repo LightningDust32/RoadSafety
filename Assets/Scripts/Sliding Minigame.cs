@@ -9,6 +9,9 @@ public class SlidingMinigame : Minigame
     [SerializeField] private float stoppingSpeed = 0f;
     [SerializeField] private float momentum = 2f;
 
+    [SerializeField] private GameObject targetZone;
+
+
     private float currentSpeed;
     private float timer = 0f;
     private bool isBraking = false;
