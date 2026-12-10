@@ -12,7 +12,7 @@ EditorBuildSettings:
     path: Assets/Scenes/Testing Scene.unity
     guid: 6eb44b28bef17f2429a2b28a358888b9
   - enabled: 1
-    path: Assets/Scenes/Cliff Level.unity
+    path: Assets/Scenes/Stopping Level.unity
     guid: 824a68eae3f9b394bac733017ed67729
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
