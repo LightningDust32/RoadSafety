@@ -11,6 +11,7 @@ public class UIManager : MonoBehaviour
     [SerializeField] TMP_Text textbox;
     [SerializeField] TMP_Text resultBox;
     [SerializeField] TMP_Text lessonBox;
+    [SerializeField] GameObject startScreen;
     [SerializeField] GameObject endScreen;
     [SerializeField] GameObject questionScreen;
     [SerializeField] GameObject lessonScreen;
@@ -31,6 +32,14 @@ public class UIManager : MonoBehaviour
             Destroy(gameObject);
         }
     }
+
+    public void StartGame()
+    {
+        startScreen.SetActive(false);
+
+        Time.timeScale = 1f;
+    }
+
     private void Update()
     {
         if(endScreen.activeInHierarchy)

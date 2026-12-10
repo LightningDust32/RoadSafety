@@ -20,11 +20,7 @@ public class CountingMinigame : Minigame
     {
         count = count + 1;
 
-        countText.text = "Clowns Counted: " + count;
-
-        Debug.Log("Current count: " + count);
-
-        
+        countText.text = "Clowns Counted: " + count;  
     }
 
     public override void ResetMinigame()
