@@ -4,21 +4,5 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes:
-  - enabled: 0
-    path: Assets/Scenes/Main Menu.unity
-    guid: 3c8a9d84b6103ed459f5412bb661e977
-  - enabled: 1
-    path: Assets/Scenes/Testing Scene.unity
-    guid: 6eb44b28bef17f2429a2b28a358888b9
-<<<<<<< HEAD
-  - enabled: 0
-    path: Assets/Scenes/Football Level.unity
-    guid: d4656cf5c53a57d4297d5cce4877e854
-=======
-  - enabled: 1
-    path: Assets/Scenes/Stopping Level.unity
-    guid: 824a68eae3f9b394bac733017ed67729
->>>>>>> c16b2c09efadda800c038af3e951ce51b3cee923
-  m_configObjects:
-    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  m_Scenes: []
+  m_configObjects: {}
