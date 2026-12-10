@@ -63,8 +63,6 @@ public class UIManager : MonoBehaviour
 
     public void ShowEndScreen(int results)
     {
-        //Time.timeScale = 0f;
-
         textbox.text = question;
         endScreen.SetActive(true);
 
