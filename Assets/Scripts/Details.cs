@@ -101,7 +101,6 @@ public class Details : MonoBehaviour
     public void ActivateColour()
     {
         colourActive = true;
-        Debug.Log("colourActive");
     }
 
     public void ActivateOther()

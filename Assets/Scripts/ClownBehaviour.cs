@@ -3,8 +3,6 @@ using UnityEngine;
 
 public class ClownBehaviour : MonoBehaviour
 {
-
-
     private enum State
     {
         Wandering,
@@ -26,12 +24,6 @@ public class ClownBehaviour : MonoBehaviour
         wander = GetComponent<Wander>();
 
         StartCoroutine(Behaviour());
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
     }
 
     IEnumerator Behaviour()
@@ -72,8 +64,6 @@ public class ClownBehaviour : MonoBehaviour
         transform.position = end;
 
         time = 0f;
-
-
 
         while (time < jumpTime)
         {

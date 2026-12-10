@@ -1,11 +1,8 @@
-using UnityEditor.AdaptivePerformance.Editor;
 using UnityEngine;
 using UnityEngine.AI;
 
 public class Wander : MonoBehaviour
 {
-
-
     public Collider floor;
 
     private NavMeshAgent agent;
