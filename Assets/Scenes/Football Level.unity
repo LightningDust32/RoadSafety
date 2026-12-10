@@ -2616,12 +2616,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4a4848ce9d709c64cb3ec21f79394ef6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SlidingMinigame
-  duration: 10
+  duration: 3
   slidingObject: {fileID: 1603681489}
   slideDirection: {x: 0, y: 0, z: 1}
   startingSpeed: 10
   stoppingSpeed: 0
-  momentum: 2
+  momentum: 3
 --- !u!4 &1155797785
 Transform:
   m_ObjectHideFlags: 0
