@@ -1570,7 +1570,7 @@ Transform:
   m_GameObject: {fileID: 553776649}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 2.5, y: 1.1, z: 47.6}
+  m_LocalPosition: {x: 2.5110397, y: 1.9538592, z: 46.636234}
   m_LocalScale: {x: 28.732347, y: 2.7864816, z: 96.91707}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1682,7 +1682,7 @@ Transform:
   m_GameObject: {fileID: 560141401}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 56.8, y: 2.2309, z: 0.40673065}
+  m_LocalPosition: {x: 56.4, y: 2.2309, z: 0.40673065}
   m_LocalScale: {x: 21.105, y: 2.2324, z: 121.191345}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3194,6 +3194,7 @@ MonoBehaviour:
   textbox: {fileID: 999234980}
   resultBox: {fileID: 0}
   lessonBox: {fileID: 425600586}
+  startScreen: {fileID: 0}
   endScreen: {fileID: 891659212}
   questionScreen: {fileID: 999234978}
   lessonScreen: {fileID: 1082038525}
