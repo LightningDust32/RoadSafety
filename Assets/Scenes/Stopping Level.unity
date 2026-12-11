@@ -847,8 +847,8 @@ Transform:
   m_GameObject: {fileID: 385407924}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -28.4, y: -0.89, z: 8}
-  m_LocalScale: {x: 131.6, y: 2.7864816, z: 96.91707}
+  m_LocalPosition: {x: -66.5, y: -0.89, z: 8}
+  m_LocalScale: {x: 260, y: 2.7864816, z: 96.91707}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -1403,6 +1403,118 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 679123676}
   m_CullTransparentMesh: 1
+--- !u!1 &874506627
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 874506631}
+  - component: {fileID: 874506630}
+  - component: {fileID: 874506629}
+  - component: {fileID: 874506628}
+  m_Layer: 0
+  m_Name: Goal
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!65 &874506628
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 874506627}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!23 &874506629
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 874506627}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &874506630
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 874506627}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!4 &874506631
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 874506627}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -66.9, y: 1, z: 35.6}
+  m_LocalScale: {x: 10, y: 1, z: 10}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &891659212
 GameObject:
   m_ObjectHideFlags: 0
@@ -2064,9 +2176,9 @@ MonoBehaviour:
   lesson: __% of new and inexperienced drivers often misjudge the amount of time
     they have to stop.
   textbox: {fileID: 999234980}
-  resultBox: {fileID: 0}
+  resultBox: {fileID: 1823634238}
   lessonBox: {fileID: 425600586}
-  startScreen: {fileID: 0}
+  startScreen: {fileID: 1728064318}
   endScreen: {fileID: 891659212}
   questionScreen: {fileID: 999234978}
   lessonScreen: {fileID: 1082038525}
@@ -2085,10 +2197,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SlidingMinigame
   duration: 30
   slidingObject: {fileID: 1603681489}
-  slideDirection: {x: 1, y: 0, z: 0}
+  slideDirection: {x: 0, y: 0, z: 1}
   startingSpeed: 30
-  stoppingSpeed: 0
-  momentum: 9
+  brakingStrength: 10
+  targetZone: {fileID: 874506631}
+  targetZoneLength: 2
+  brakeAction: {fileID: 1781555164194001046, guid: 052faaac586de48259a63d0c4782560b, type: 3}
 --- !u!4 &1155797785
 Transform:
   m_ObjectHideFlags: 0
@@ -2330,13 +2444,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1216026321}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.20177563, y: 0.6777069, z: -0.20177563, w: 0.6777069}
-  m_LocalPosition: {x: -9.38, y: 12.68, z: 1.29}
+  m_LocalRotation: {x: 0.11302984, y: 0, z: 0, w: 0.9935916}
+  m_LocalPosition: {x: -2.5, y: 14.24, z: -20.48}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1603681489}
-  m_LocalEulerAnglesHint: {x: 33.16, y: 90, z: 0}
+  m_LocalEulerAnglesHint: {x: 12.98, y: 0, z: 0}
 --- !u!114 &1216026325
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2622,7 +2736,7 @@ Transform:
   m_GameObject: {fileID: 1603681488}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -67.21, y: 1, z: 7}
+  m_LocalPosition: {x: -67.21, y: 1, z: -52.39}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -3820,3 +3934,4 @@ SceneRoots:
   - {fileID: 1248927178}
   - {fileID: 1786762681}
   - {fileID: 385407928}
+  - {fileID: 874506631}

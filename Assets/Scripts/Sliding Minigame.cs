@@ -1,4 +1,6 @@
+
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class SlidingMinigame : Minigame
 {
@@ -6,16 +8,17 @@ public class SlidingMinigame : Minigame
     [SerializeField] private Transform slidingObject;
     [SerializeField] private Vector3 slideDirection = Vector3.forward;
     [SerializeField] private float startingSpeed = 10f;
-    [SerializeField] private float stoppingSpeed = 0f;
-    [SerializeField] private float momentum = 2f;
+    [SerializeField] private float brakingStrength = 2f;
 
-    [SerializeField] private GameObject targetZone;
-
+    [Header("Stopping Zone")]
+    [SerializeField] private Transform targetZone;
+    [SerializeField] private float targetZoneLength = 2f;
 
     private float currentSpeed;
     private float timer = 0f;
-    private bool isBraking = false;
     private bool isStopped = false;
+    private bool isBreaking = false;
+    private bool stoppedInZone = false;
 
     private void Start()
     {
@@ -37,34 +40,37 @@ public class SlidingMinigame : Minigame
 
     private void MoveObject()
     {
-        if (isBraking)
+        if (isBreaking)
         {
-            currentSpeed = Mathf.MoveTowards(currentSpeed, stoppingSpeed, momentum * Time.deltaTime);
+            currentSpeed = Mathf.MoveTowards(currentSpeed, 0f, brakingStrength * Time.deltaTime);
         }
 
         slidingObject.Translate(slideDirection.normalized * currentSpeed * Time.deltaTime, Space.World);
 
-        if (isBraking && currentSpeed <= stoppingSpeed)
+        // Check whether the vehicle has stopped.
+        if (currentSpeed <= 0f)
         {
-            currentSpeed = stoppingSpeed;
+            currentSpeed = 0f;
             StopSliding();
         }
     }
 
     protected override void OnInteract()
     {
-        if (isBraking)
-            return;
-
-        isBraking = true;
+        isBreaking = true;
     }
 
     private void StopSliding()
     {
         isStopped = true;
+
+        // Check whether the vehicle stopped inside the target zone.
+        float distanceFromTarget = Mathf.Abs(slidingObject.position.z - targetZone.position.z);
+
+        stoppedInZone = distanceFromTarget <= targetZoneLength / 2f;
+
         CompleteMinigame();
     }
-
 
     public override void Initialise()
     {
@@ -72,8 +78,8 @@ public class SlidingMinigame : Minigame
 
         currentSpeed = startingSpeed;
         timer = 0f;
-        isBraking = false;
         isStopped = false;
+        stoppedInZone = false;
     }
 
     public override void ResetMinigame()
@@ -82,8 +88,8 @@ public class SlidingMinigame : Minigame
 
         currentSpeed = startingSpeed;
         timer = 0f;
-        isBraking = false;
         isStopped = false;
+        stoppedInZone = false;
     }
 
     public override void CompleteMinigame()
@@ -96,6 +102,11 @@ public class SlidingMinigame : Minigame
     public float GetTime()
     {
         return timer;
+    }
+
+    public bool StoppedInZone()
+    {
+        return stoppedInZone;
     }
 
     public bool StoppedInTime()
