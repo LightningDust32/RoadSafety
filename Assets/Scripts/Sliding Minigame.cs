@@ -1,6 +1,7 @@
 
 using UnityEngine;
 using UnityEngine.InputSystem;
+using TMPro;
 
 public class SlidingMinigame : Minigame
 {
@@ -13,6 +14,18 @@ public class SlidingMinigame : Minigame
     [Header("Stopping Zone")]
     [SerializeField] private Transform targetZone;
     [SerializeField] private float targetZoneLength = 2f;
+
+    [Header("UI")]
+    [SerializeField] private TMP_Text speedText;
+
+    public enum StoppingResult
+    {
+        BeforeZone,
+        InZone,
+        PastZone
+    }
+
+    private StoppingResult stoppingResult;
 
     private float currentSpeed;
     private float timer = 0f;
@@ -36,6 +49,12 @@ public class SlidingMinigame : Minigame
         timer += Time.deltaTime;
 
         MoveObject();
+        UpdateSpeedDisplay();
+    }
+
+    private void UpdateSpeedDisplay()
+    {
+        speedText.text = $"{currentSpeed:0} M/S";
     }
 
     private void MoveObject()
@@ -64,10 +83,22 @@ public class SlidingMinigame : Minigame
     {
         isStopped = true;
 
-        // Check whether the vehicle stopped inside the target zone.
-        float distanceFromTarget = Mathf.Abs(slidingObject.position.z - targetZone.position.z);
+        float vehiclePosition = slidingObject.position.z;
+        float zonePosition = targetZone.position.z;
+        float halfZoneLength = targetZoneLength / 2f;
 
-        stoppedInZone = distanceFromTarget <= targetZoneLength / 2f;
+        if (vehiclePosition < zonePosition - halfZoneLength)
+        {
+            stoppingResult = StoppingResult.BeforeZone;
+        }
+        else if (vehiclePosition > zonePosition + halfZoneLength)
+        {
+            stoppingResult = StoppingResult.PastZone;
+        }
+        else
+        {
+            stoppingResult = StoppingResult.InZone;
+        }
 
         CompleteMinigame();
     }
@@ -76,7 +107,7 @@ public class SlidingMinigame : Minigame
     {
         base.Initialise();
 
-        currentSpeed = startingSpeed;
+        currentSpeed = startingSpeed + StoppingSceneTracker.GetRepeatCount() * 10f;
         timer = 0f;
         isStopped = false;
         stoppedInZone = false;
@@ -95,7 +126,7 @@ public class SlidingMinigame : Minigame
     public override void CompleteMinigame()
     {
         base.CompleteMinigame();
-
+        Debug.Log("Stopped in Zone: " + stoppingResult);
         UIManager.instance.ShowEndScreen();
     }
 
@@ -112,5 +143,10 @@ public class SlidingMinigame : Minigame
     public bool StoppedInTime()
     {
         return timer <= duration;
+    }
+
+    public StoppingResult GetStoppingResult()
+    {
+        return stoppingResult;
     }
 }
