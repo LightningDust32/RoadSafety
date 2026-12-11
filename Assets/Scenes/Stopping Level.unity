@@ -2333,12 +2333,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SlidingMinigame
   duration: 30
+  brakeAction: {fileID: 1781555164194001046, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  holdThreshold: 0.2
   slidingObject: {fileID: 1603681489}
   slideDirection: {x: 0, y: 0, z: 1}
-  startingSpeed: 10
-  brakingStrength: 10
-  targetZone: {fileID: 874506631}
-  targetZoneLength: 10
+  startingSpeedMPH: 60
+  gentleDeceleration: 2.2
+  hardDeceleration: 6.7
+  targetZone: {fileID: 874506628}
+  maxScoringDistance: 30
+  autoFailDistance: 50
   speedText: {fileID: 473104093}
 --- !u!4 &1155797785
 Transform:

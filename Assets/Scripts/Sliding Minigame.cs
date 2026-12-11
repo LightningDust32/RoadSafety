@@ -1,37 +1,51 @@
 
 using UnityEngine;
-using UnityEngine.InputSystem;
 using TMPro;
 
 public class SlidingMinigame : Minigame
 {
-    [Header("Sliding Movement")]
-    [SerializeField] private Transform slidingObject;
-    [SerializeField] private Vector3 slideDirection = Vector3.forward;
-    [SerializeField] private float startingSpeed = 10f;
-    [SerializeField] private float brakingStrength = 2f;
-
-    [Header("Stopping Zone")]
-    [SerializeField] private Transform targetZone;
-    [SerializeField] private float targetZoneLength = 2f;
-
-    [Header("UI")]
-    [SerializeField] private TMP_Text speedText;
-
     public enum StoppingResult
     {
         BeforeZone,
         InZone,
-        PastZone
+        PastZone,
+        TooEarly,
+        TooLate
     }
+
+    [Header("Vehicle Movement")]
+    [SerializeField] private Transform slidingObject;
+    [SerializeField] private Vector3 slideDirection = Vector3.forward;
+    [SerializeField] private float startingSpeedMPH = 60f;
+
+    [Header("Braking")]
+    [SerializeField] private float gentleDeceleration = 2.2f;
+    [SerializeField] private float hardDeceleration = 6.7f;
+    [SerializeField] private float holdThreshold = 0.2f;
+
+    [Header("Stopping Zone")]
+    [SerializeField] private Collider targetZone;
+    [SerializeField] private float maxScoringDistance = 30f;
+    [SerializeField] private float autoFailDistance = 50f;
+
+    [Header("UI")]
+    [SerializeField] private TMP_Text speedText;
+
+    private const float MPH_TO_METRES_PER_SECOND = 0.44704f;
+
+    private float currentSpeed;
+    private float timer;
+    private float holdTimer;
+    private float score;
+
+    private bool isBraking;
+    private bool isStopped;
 
     private StoppingResult stoppingResult;
 
-    private float currentSpeed;
-    private float timer = 0f;
-    private bool isStopped = false;
-    private bool isBreaking = false;
-    private bool stoppedInZone = false;
+    public float GetTime() => timer;
+    public float GetScore() => score;
+    public StoppingResult GetStoppingResult() => stoppingResult;
 
     private void Start()
     {
@@ -42,31 +56,14 @@ public class SlidingMinigame : Minigame
     private void Update()
     {
         if (!IsActive || isStopped)
-        {
-            return; 
-        }
+            return;
 
         timer += Time.deltaTime;
 
-        MoveObject();
+        UpdateBraking();
+        MoveVehicle();
         UpdateSpeedDisplay();
-    }
 
-    private void UpdateSpeedDisplay()
-    {
-        speedText.text = $"{currentSpeed:0} M/S";
-    }
-
-    private void MoveObject()
-    {
-        if (isBreaking)
-        {
-            currentSpeed = Mathf.MoveTowards(currentSpeed, 0f, brakingStrength * Time.deltaTime);
-        }
-
-        slidingObject.Translate(slideDirection.normalized * currentSpeed * Time.deltaTime, Space.World);
-
-        // Check whether the vehicle has stopped.
         if (currentSpeed <= 0f)
         {
             currentSpeed = 0f;
@@ -76,77 +73,155 @@ public class SlidingMinigame : Minigame
 
     protected override void OnInteract()
     {
-        isBreaking = true;
+        if (isBraking || isStopped)
+            return;
+
+        isBraking = true;
+        holdTimer = 0f;
+    }
+
+    private void UpdateBraking()
+    {
+        if (!isBraking)
+            return;
+
+        float deceleration = gentleDeceleration;
+
+        if (IsInteractPressed)
+        {
+            holdTimer += Time.deltaTime;
+
+            if (holdTimer >= holdThreshold)
+                deceleration = hardDeceleration;
+        }
+        else
+        {
+            holdTimer = 0f;
+        }
+
+        currentSpeed -= deceleration * Time.deltaTime;
+        currentSpeed = Mathf.Max(currentSpeed, 0f);
+    }
+
+    private void MoveVehicle()
+    {
+        if (slidingObject == null)
+            return;
+
+        slidingObject.Translate(
+            slideDirection.normalized * currentSpeed * Time.deltaTime,
+            Space.World
+        );
+    }
+
+    private void UpdateSpeedDisplay()
+    {
+        if (speedText == null)
+            return;
+
+        float speedMPH = currentSpeed / MPH_TO_METRES_PER_SECOND;
+        speedText.text = $"{speedMPH:0} MPH";
     }
 
     private void StopSliding()
     {
+        if (isStopped)
+            return;
+
         isStopped = true;
 
-        float vehiclePosition = slidingObject.position.z;
-        float zonePosition = targetZone.position.z;
-        float halfZoneLength = targetZoneLength / 2f;
+        CalculateStoppingResult();
+        CompleteMinigame();
+    }
 
-        if (vehiclePosition < zonePosition - halfZoneLength)
+    private void CalculateStoppingResult()
+    {
+        if (targetZone == null || slidingObject == null)
         {
-            stoppingResult = StoppingResult.BeforeZone;
+            stoppingResult = StoppingResult.TooLate;
+            score = 0f;
+            return;
         }
-        else if (vehiclePosition > zonePosition + halfZoneLength)
+
+        Bounds zoneBounds = targetZone.bounds;
+        Vector3 vehiclePosition = slidingObject.position;
+
+        if (zoneBounds.Contains(vehiclePosition))
         {
-            stoppingResult = StoppingResult.PastZone;
+            stoppingResult = StoppingResult.InZone;
+            score = 100f;
+            return;
+        }
+
+        Vector3 direction = slideDirection.normalized;
+        Vector3 offset = vehiclePosition - zoneBounds.center;
+
+        float distanceFromCentre = Vector3.Dot(offset, direction);
+
+        float distanceOutsideZone = Vector3.Distance(
+            vehiclePosition,
+            zoneBounds.ClosestPoint(vehiclePosition)
+        );
+
+        if (distanceOutsideZone >= autoFailDistance)
+        {
+            stoppingResult = distanceFromCentre < 0f
+                ? StoppingResult.TooEarly
+                : StoppingResult.TooLate;
+
+            score = 0f;
         }
         else
         {
-            stoppingResult = StoppingResult.InZone;
-        }
+            stoppingResult = distanceFromCentre < 0f
+                ? StoppingResult.BeforeZone
+                : StoppingResult.PastZone;
 
-        CompleteMinigame();
+            score = Mathf.Clamp01(
+                1f - distanceOutsideZone / maxScoringDistance
+            ) * 100f;
+        }
     }
 
     public override void Initialise()
     {
         base.Initialise();
 
-        currentSpeed = startingSpeed + StoppingSceneTracker.GetRepeatCount() * 10f;
+        currentSpeed = startingSpeedMPH * MPH_TO_METRES_PER_SECOND;
         timer = 0f;
+        holdTimer = 0f;
+        score = 0f;
+
+        isBraking = false;
         isStopped = false;
-        stoppedInZone = false;
+
+        stoppingResult = StoppingResult.InZone;
     }
 
     public override void ResetMinigame()
     {
         base.ResetMinigame();
 
-        currentSpeed = startingSpeed;
+        currentSpeed = startingSpeedMPH * MPH_TO_METRES_PER_SECOND;
         timer = 0f;
+        holdTimer = 0f;
+        score = 0f;
+
+        isBraking = false;
         isStopped = false;
-        stoppedInZone = false;
+
+        stoppingResult = StoppingResult.InZone;
     }
 
     public override void CompleteMinigame()
     {
         base.CompleteMinigame();
-        Debug.Log("Stopped in Zone: " + stoppingResult);
+
         UIManager.instance.ShowEndScreen();
-    }
-
-    public float GetTime()
-    {
-        return timer;
-    }
-
-    public bool StoppedInZone()
-    {
-        return stoppedInZone;
     }
 
     public bool StoppedInTime()
     {
         return timer <= duration;
-    }
-
-    public StoppingResult GetStoppingResult()
-    {
-        return stoppingResult;
     }
 }

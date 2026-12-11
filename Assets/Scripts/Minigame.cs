@@ -10,6 +10,8 @@ public abstract class Minigame : MonoBehaviour
 
     [SerializeField] public float duration;
 
+    protected bool IsInteractPressed => inputActions.Player.Interact.IsPressed();
+
     private void Awake()
     {
         inputActions = new InputSystem_Actions();
