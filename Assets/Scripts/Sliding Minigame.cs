@@ -158,28 +158,17 @@ public class SlidingMinigame : Minigame
 
         float distanceFromCentre = Vector3.Dot(offset, direction);
 
-        float distanceOutsideZone = Vector3.Distance(
-            vehiclePosition,
-            zoneBounds.ClosestPoint(vehiclePosition)
-        );
+        float distanceOutsideZone = Vector3.Distance(vehiclePosition, zoneBounds.ClosestPoint(vehiclePosition));
 
         if (distanceOutsideZone >= autoFailDistance)
         {
-            stoppingResult = distanceFromCentre < 0f
-                ? StoppingResult.TooEarly
-                : StoppingResult.TooLate;
-
+            stoppingResult = distanceFromCentre < 0f ? StoppingResult.TooEarly : StoppingResult.TooLate;
             score = 0f;
         }
         else
         {
-            stoppingResult = distanceFromCentre < 0f
-                ? StoppingResult.BeforeZone
-                : StoppingResult.PastZone;
-
-            score = Mathf.Clamp01(
-                1f - distanceOutsideZone / maxScoringDistance
-            ) * 100f;
+            stoppingResult = distanceFromCentre < 0f ? StoppingResult.BeforeZone : StoppingResult.PastZone;
+            score = Mathf.Clamp01(1f - distanceOutsideZone / maxScoringDistance) * 100f;
         }
     }
 
@@ -217,7 +206,7 @@ public class SlidingMinigame : Minigame
     {
         base.CompleteMinigame();
 
-        UIManager.instance.ShowEndScreen();
+        UIManager.instance.ShowSlidingResults(score, stoppingResult);
     }
 
     public bool StoppedInTime()

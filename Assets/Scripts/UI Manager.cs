@@ -81,4 +81,37 @@ public class UIManager : MonoBehaviour
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
+
+    public void ShowSlidingResults(float score, SlidingMinigame.StoppingResult result)
+    {
+        Time.timeScale = 0f;
+
+        textbox.text = question;
+
+        switch (result)
+        {
+            case SlidingMinigame.StoppingResult.InZone:
+                resultBox.text = $"Perfect stop!\nYou stopped inside the target zone.\nScore: {score:0}/100";
+                break;
+
+            case SlidingMinigame.StoppingResult.BeforeZone:
+                resultBox.text = $"You stopped before the target zone.\nScore: {score:0}/100";
+                break;
+
+            case SlidingMinigame.StoppingResult.PastZone:
+                resultBox.text = $"You stopped past the target zone.\nScore: {score:0}/100";
+                break;
+
+            case SlidingMinigame.StoppingResult.TooEarly:
+                resultBox.text = "You stopped too early!\nScore: 0/100";
+                break;
+
+            case SlidingMinigame.StoppingResult.TooLate:
+                resultBox.text = "You stopped too late!\nScore: 0/100";
+                break;
+        }
+
+        endScreen.SetActive(true);
+        timer = 0f;
+    }
 }
