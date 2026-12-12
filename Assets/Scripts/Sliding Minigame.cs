@@ -34,6 +34,14 @@ public class SlidingMinigame : Minigame
     [Header("Repeating Level")]
     [SerializeField] private bool isRepeating = false;
 
+    [Header("Unexpected Obstacle")]
+    [SerializeField] private GameObject obstacle;
+    [SerializeField] private float obstacleStartOffset = 5f;
+    [SerializeField] private float obstacleSpeed = 3f;
+
+    private Vector3 obstacleEndPosition;
+    private bool obstacleActive = false;
+
     private const float MPH_TO_METRES_PER_SECOND = 0.44704f;
 
     private float currentSpeed;
@@ -225,5 +233,38 @@ public class SlidingMinigame : Minigame
         int repeatCount = StoppingSceneTracker.GetRepeatCount();
 
         return Mathf.Min(20f + (repeatCount * 10f), 60f);
+    }
+
+    public void ActivateObstacle()
+    {
+        // Direction from the vehicle to the original stopping point.
+        Vector3 direction = (targetZone.transform.position - slidingObject.position).normalized;
+
+        // Calculate a direction perpendicular to the road.
+        Vector3 sideDirection = Vector3.Cross(Vector3.up, direction).normalized;
+
+        // Set the obstacle's starting and ending positions.
+        Vector3 centrePosition = targetZone.transform.position;
+
+        obstacle.transform.position = centrePosition + sideDirection * obstacleStartOffset;
+        obstacleEndPosition = centrePosition - sideDirection * obstacleStartOffset;
+
+        // The obstacle becomes the new stopping target.
+        targetZone = obstacle.GetComponent<Collider>();
+
+        obstacleActive = true;
+    }
+
+    private void MoveObstacle()
+    {
+        if (!obstacleActive)
+            return;
+
+        obstacle.transform.position = Vector3.MoveTowards(obstacle.transform.position, obstacleEndPosition, obstacleSpeed * Time.deltaTime);
+
+        if (obstacle.transform.position == obstacleEndPosition)
+        {
+            obstacleActive = false;
+        }
     }
 }
