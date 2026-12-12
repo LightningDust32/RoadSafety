@@ -2343,6 +2343,7 @@ MonoBehaviour:
   maxScoringDistance: 30
   autoFailDistance: 50
   speedText: {fileID: 473104093}
+  isRepeating: 0
 --- !u!4 &1155797785
 Transform:
   m_ObjectHideFlags: 0

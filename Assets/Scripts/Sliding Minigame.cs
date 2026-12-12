@@ -31,6 +31,9 @@ public class SlidingMinigame : Minigame
     [Header("UI")]
     [SerializeField] private TMP_Text speedText;
 
+    [Header("Repeating Level")]
+    [SerializeField] private bool isRepeating = false;
+
     private const float MPH_TO_METRES_PER_SECOND = 0.44704f;
 
     private float currentSpeed;
@@ -176,7 +179,7 @@ public class SlidingMinigame : Minigame
     {
         base.Initialise();
 
-        currentSpeed = startingSpeedMPH * MPH_TO_METRES_PER_SECOND;
+        currentSpeed = GetStartingSpeed() * MPH_TO_METRES_PER_SECOND;
         timer = 0f;
         holdTimer = 0f;
         score = 0f;
@@ -191,7 +194,7 @@ public class SlidingMinigame : Minigame
     {
         base.ResetMinigame();
 
-        currentSpeed = startingSpeedMPH * MPH_TO_METRES_PER_SECOND;
+        currentSpeed = GetStartingSpeed() * MPH_TO_METRES_PER_SECOND;
         timer = 0f;
         holdTimer = 0f;
         score = 0f;
@@ -212,5 +215,15 @@ public class SlidingMinigame : Minigame
     public bool StoppedInTime()
     {
         return timer <= duration;
+    }
+
+    private float GetStartingSpeed()
+    {
+        if (!isRepeating)
+            return startingSpeedMPH;
+
+        int repeatCount = StoppingSceneTracker.GetRepeatCount();
+
+        return Mathf.Min(20f + (repeatCount * 10f), 60f);
     }
 }
