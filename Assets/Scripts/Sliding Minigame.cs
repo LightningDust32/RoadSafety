@@ -46,6 +46,11 @@ public class SlidingMinigame : Minigame
     private Vector3 obstacleEndPosition;
     private bool obstacleActive = false;
 
+    [Header("Fog Event")]
+    [SerializeField] private int fogTriggerRun = 2;
+    [SerializeField, Range(0f, 0.2f)] private float fogIntensity = 0.05f;
+    [SerializeField, TextArea] private string fogLesson;
+
     private const float MPH_TO_METRES_PER_SECOND = 0.44704f;
 
     private float currentSpeed;
@@ -272,6 +277,15 @@ public class SlidingMinigame : Minigame
         }
     }
 
+    private void ActivateFog()
+    {
+        RenderSettings.fog = true;
+        RenderSettings.fogMode = FogMode.Exponential;
+        RenderSettings.fogDensity = fogIntensity;
+
+        UIManager.instance.SetLesson(fogLesson);
+    }
+
     private void CheckForRepeatEvents()
     {
         if (!isRepeating)
@@ -284,6 +298,10 @@ public class SlidingMinigame : Minigame
             ActivateObstacle();
 
             UIManager.instance.SetLesson(pedestrianLesson);
+        }
+        else if (repeatCount == fogTriggerRun)
+        {
+            ActivateFog();
         }
     }
 }

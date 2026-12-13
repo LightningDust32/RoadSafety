@@ -14,10 +14,10 @@ OcclusionCullingSettings:
 RenderSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 10
-  m_Fog: 0
-  m_FogColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  m_Fog: 1
+  m_FogColor: {r: 0.82641506, g: 0.82641506, b: 0.82641506, a: 1}
   m_FogMode: 3
-  m_FogDensity: 0.01
+  m_FogDensity: 0
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
   m_AmbientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
@@ -2343,13 +2343,17 @@ MonoBehaviour:
   maxScoringDistance: 30
   autoFailDistance: 50
   speedText: {fileID: 473104093}
-  isRepeating: 0
+  isRepeating: 1
   pedestrianTriggerRun: 3
   pedestrianLesson: __ % of drivers can fail to react to unexpected changes on the
     road
   obstacle: {fileID: 7168280468459968945}
   obstacleStartOffset: 10
   obstacleSpeed: 10
+  fogTriggerRun: 0
+  fogIntensity: 0.05
+  fogLesson: 'Even drivers experienced with a familar road can struggle with unfamiliar
+    conditions. '
 --- !u!4 &1155797785
 Transform:
   m_ObjectHideFlags: 0
