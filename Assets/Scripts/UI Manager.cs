@@ -42,11 +42,11 @@ public class UIManager : MonoBehaviour
 
     private void Update()
     {
-        if(endScreen.activeInHierarchy)
+        if (endScreen.activeInHierarchy)
         {
             timer += 1 * Time.deltaTime;
 
-            if(timer >= delay && questionScreen.activeInHierarchy == false)
+            if (timer >= delay && questionScreen.activeInHierarchy == false)
             {
                 questionScreen.SetActive(true);
             }
@@ -113,5 +113,10 @@ public class UIManager : MonoBehaviour
 
         endScreen.SetActive(true);
         timer = 0f;
+    }
+
+    public void SetLesson(string newLesson)
+    {
+        lesson = newLesson;
     }
 }

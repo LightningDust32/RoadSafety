@@ -34,6 +34,10 @@ public class SlidingMinigame : Minigame
     [Header("Repeating Level")]
     [SerializeField] private bool isRepeating = false;
 
+    [Header("Repeat Events")]
+    [SerializeField] private int pedestrianTriggerRun = 3;
+    [SerializeField, TextArea] private string pedestrianLesson;
+
     [Header("Unexpected Obstacle")]
     [SerializeField] private GameObject obstacle;
     [SerializeField] private float obstacleStartOffset = 5f;
@@ -62,6 +66,8 @@ public class SlidingMinigame : Minigame
     {
         Initialise();
         StartMinigame();
+
+        CheckForRepeatEvents();
     }
 
     private void Update()
@@ -73,6 +79,7 @@ public class SlidingMinigame : Minigame
 
         UpdateBraking();
         MoveVehicle();
+        MoveObstacle();
         UpdateSpeedDisplay();
 
         if (currentSpeed <= 0f)
@@ -119,10 +126,7 @@ public class SlidingMinigame : Minigame
         if (slidingObject == null)
             return;
 
-        slidingObject.Translate(
-            slideDirection.normalized * currentSpeed * Time.deltaTime,
-            Space.World
-        );
+        slidingObject.Translate(slideDirection.normalized * currentSpeed * Time.deltaTime, Space.World);
     }
 
     private void UpdateSpeedDisplay()
@@ -265,6 +269,21 @@ public class SlidingMinigame : Minigame
         if (obstacle.transform.position == obstacleEndPosition)
         {
             obstacleActive = false;
+        }
+    }
+
+    private void CheckForRepeatEvents()
+    {
+        if (!isRepeating)
+            return;
+
+        int repeatCount = StoppingSceneTracker.GetRepeatCount();
+
+        if (repeatCount == pedestrianTriggerRun)
+        {
+            ActivateObstacle();
+
+            UIManager.instance.SetLesson(pedestrianLesson);
         }
     }
 }
