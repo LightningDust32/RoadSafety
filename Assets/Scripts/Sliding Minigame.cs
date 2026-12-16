@@ -10,7 +10,8 @@ public class SlidingMinigame : Minigame
         InZone,
         PastZone,
         TooEarly,
-        TooLate
+        TooLate,
+        HitObstacle
     }
 
     [Header("Vehicle Movement")]
@@ -42,6 +43,8 @@ public class SlidingMinigame : Minigame
     [SerializeField] private GameObject obstacle;
     [SerializeField] private float obstacleStartOffset = 5f;
     [SerializeField] private float obstacleSpeed = 3f;
+    [SerializeField, Range(0.1f, 0.9f)]
+    private float obstaclePosition = 0.5f;
 
     private Vector3 obstacleEndPosition;
     private bool obstacleActive = false;
@@ -252,8 +255,8 @@ public class SlidingMinigame : Minigame
         // Calculate a direction perpendicular to the road.
         Vector3 sideDirection = Vector3.Cross(Vector3.up, direction).normalized;
 
-        // Set the obstacle's starting and ending positions.
-        Vector3 centrePosition = targetZone.transform.position;
+        // Set the obstacle's starting and ending position dynamically.
+        Vector3 centrePosition = Vector3.Lerp(slidingObject.position, targetZone.transform.position, obstaclePosition);
 
         obstacle.transform.position = centrePosition + sideDirection * obstacleStartOffset;
         obstacleEndPosition = centrePosition - sideDirection * obstacleStartOffset;
@@ -303,5 +306,38 @@ public class SlidingMinigame : Minigame
         {
             ActivateFog();
         }
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        CheckObstacleCollision(other);
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        CheckObstacleCollision(collision.collider);
+    }
+
+    private void CheckObstacleCollision(Collider other)
+    {
+        if (!IsActive || isStopped || !obstacleActive)
+            return;
+        if (other.transform == obstacle.transform || other.transform.IsChildOf(obstacle.transform))
+        {
+            HitObstacle();
+        }
+    }
+
+    private void HitObstacle()
+    {
+        if (isStopped)
+            return;
+
+        isStopped = true;
+        currentSpeed = 0f;
+        score = 0f;
+        stoppingResult = StoppingResult.HitObstacle;
+
+        CompleteMinigame();
     }
 }

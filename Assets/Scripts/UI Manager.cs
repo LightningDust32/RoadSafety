@@ -109,6 +109,10 @@ public class UIManager : MonoBehaviour
             case SlidingMinigame.StoppingResult.TooLate:
                 resultBox.text = "You stopped too late!\nScore: 0/100";
                 break;
+
+            case SlidingMinigame.StoppingResult.HitObstacle:
+                resultBox.text = "Collision!\nYou hit a pedestrian or road hazard.\nScore: 0/100";
+                break;
         }
 
         endScreen.SetActive(true);
