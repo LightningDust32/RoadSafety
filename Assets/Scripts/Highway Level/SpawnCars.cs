@@ -72,14 +72,23 @@ public class SpawnCars : MonoBehaviour
         {
             type = CarType.tailgating;
         }
-
+        GameObject newCar = null;
       //  Quaternion rotation = Quaternion.Euler(0, direction == 1 ? 0 : 180, 0);
+        if (direction == 1)
+        {
+            newCar = Instantiate(car, spawnPoint.transform.position, Quaternion.identity);
+        }
+        else if (direction == -1)
+        {
+            newCar = Instantiate(car, spawnPoint.transform.position, Quaternion.Euler(0f, 180f, 0f));
+        }
 
-        GameObject newCar = Instantiate(car, spawnPoint.transform.position, Quaternion.identity);
 
-        newCar.GetComponent<CarClick>().carType = type.ToString();
+        newCar.GetComponentInChildren<CarClick>().carType = type.ToString();
 
         CarMove movement = newCar.GetComponent<CarMove>();
+
+ 
 
         if (movement != null)
         {
