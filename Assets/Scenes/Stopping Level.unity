@@ -958,7 +958,7 @@ Transform:
   m_GameObject: {fileID: 170623290}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
-  m_LocalPosition: {x: -98.6, y: 0.61, z: 68.8}
+  m_LocalPosition: {x: -72, y: 0.61, z: 68.8}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1386,7 +1386,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8524127472959227729, guid: 9a8f725319ae3084e9b6b40b7d03f547, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -147.8
+      value: -124
       objectReference: {fileID: 0}
     - target: {fileID: 8524127472959227729, guid: 9a8f725319ae3084e9b6b40b7d03f547, type: 3}
       propertyPath: m_LocalPosition.y
@@ -2470,7 +2470,7 @@ Transform:
   m_GameObject: {fileID: 719046092}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -58, y: 0.61, z: -348.5011}
+  m_LocalPosition: {x: -69.4, y: 0.61, z: -348.5011}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2808,8 +2808,8 @@ Transform:
   m_GameObject: {fileID: 874506627}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -92, y: 0.48, z: 35.6}
-  m_LocalScale: {x: 50, y: 1, z: 50}
+  m_LocalPosition: {x: -79, y: 0.48, z: 35.6}
+  m_LocalScale: {x: 15, y: 1, z: 50}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -3364,7 +3364,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 133.46957}
+  m_AnchoredPosition: {x: 0, y: 159}
   m_SizeDelta: {x: 700, y: 50}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &1038851823
@@ -3868,7 +3868,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6d164533d46f9ca43b71e3953b99a053, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIManager
-  question: Were you able to stop in time?
+  question: How hard was it to judge the stopping distance?
   lesson: __% of new and inexperienced drivers often misjudge the amount of time
     they have to stop.
   textbox: {fileID: 999234980}
@@ -3903,14 +3903,14 @@ MonoBehaviour:
   autoFailDistance: 50
   speedText: {fileID: 473104093}
   isRepeating: 1
-  pedestrianTriggerRun: 3
+  pedestrianTriggerRun: 0
   pedestrianLesson: __ % of drivers can fail to react to unexpected changes on the
     road
   obstacle: {fileID: 7168280468459968945}
   obstacleStartOffset: 80
   obstacleSpeed: 10
   obstaclePosition: 0.5
-  fogTriggerRun: 5
+  fogTriggerRun: 4
   fogIntensity: 0.02
   fogLesson: 'Even drivers experienced with a familar road can struggle with unfamiliar
     conditions. '
@@ -4113,13 +4113,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1177924333}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.40821788, y: -0.23456968, z: 0.10938163, w: 0.8754261}
+  m_LocalRotation: {x: 0.32745776, y: 0.14506213, z: 0.26716584, w: 0.89462334}
   m_LocalPosition: {x: 0, y: 3, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 50, y: -30, z: 0}
+  m_LocalEulerAnglesHint: {x: 30.557, y: 30.305, z: 41.716}
 --- !u!114 &1177924336
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4552,7 +4552,7 @@ Transform:
   m_GameObject: {fileID: 1270094549}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -33.6, y: 0.61, z: -348.5011}
+  m_LocalPosition: {x: -60.3, y: 0.61, z: -348.5011}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -4926,7 +4926,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 133.46957}
+  m_AnchoredPosition: {x: 0, y: 148}
   m_SizeDelta: {x: 700, y: 50}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &1468096851
@@ -5318,7 +5318,7 @@ Transform:
   m_GameObject: {fileID: 1603681488}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -92, y: 1, z: -366.1}
+  m_LocalPosition: {x: -79, y: 1, z: -366.1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -5827,7 +5827,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -300, y: -63.999992}
+  m_AnchoredPosition: {x: -300, y: -81}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1653110177
@@ -6022,7 +6022,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 700, y: 266.93915}
+  m_SizeDelta: {x: 700.00006, y: 349.88867}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1674833325
 MonoBehaviour:
@@ -7108,7 +7108,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 700, y: 266.93915}
+  m_SizeDelta: {x: 700.00006, y: 349.88867}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1988416181
 MonoBehaviour:
@@ -7183,7 +7183,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 700, y: 266.93915}
+  m_SizeDelta: {x: 700.00006, y: 349.88867}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2016414595
 MonoBehaviour:
@@ -7259,7 +7259,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 293, y: -63.999992}
+  m_AnchoredPosition: {x: 293, y: -81}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2029384702
@@ -7748,7 +7748,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8524127472959227729, guid: 9a8f725319ae3084e9b6b40b7d03f547, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 15
+      value: -11.8
       objectReference: {fileID: 0}
     - target: {fileID: 8524127472959227729, guid: 9a8f725319ae3084e9b6b40b7d03f547, type: 3}
       propertyPath: m_LocalPosition.y
