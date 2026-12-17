@@ -190,7 +190,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3c9785b1e60f53b4a90ca1dc149c0c73, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CarMove
-  speed: 5
+  speed: 25
   direction: 1
 --- !u!1 &3844597892576095156
 GameObject:
@@ -417,7 +417,7 @@ Transform:
   m_GameObject: {fileID: 4336719566961149457}
   serializedVersion: 2
   m_LocalRotation: {x: -0.5, y: -0.5, z: 0.5, w: 0.5}
-  m_LocalPosition: {x: 0.5085714, y: 0.46770006, z: 0.57033336}
+  m_LocalPosition: {x: 0.5085714, y: 0.468, z: 0.399}
   m_LocalScale: {x: 0.099495, y: 0.33165002, z: 0.10133139}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -507,7 +507,7 @@ Transform:
   m_GameObject: {fileID: 5024633013562050511}
   serializedVersion: 2
   m_LocalRotation: {x: -0.5, y: -0.5, z: 0.5, w: 0.5}
-  m_LocalPosition: {x: 0.5085714, y: -0.44910002, z: 0.5703335}
+  m_LocalPosition: {x: 0.5085714, y: -0.449, z: 0.399}
   m_LocalScale: {x: 0.099495, y: 0.33165002, z: 0.10133139}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -650,7 +650,7 @@ Transform:
   m_GameObject: {fileID: 5470126552929374215}
   serializedVersion: 2
   m_LocalRotation: {x: -0.5, y: -0.5, z: 0.5, w: 0.5}
-  m_LocalPosition: {x: -0.48714283, y: -0.44910002, z: 0.5703335}
+  m_LocalPosition: {x: -0.48714283, y: -0.449, z: 0.399}
   m_LocalScale: {x: 0.099495, y: 0.33165002, z: 0.10133139}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -740,7 +740,7 @@ Transform:
   m_GameObject: {fileID: 8799524289041028792}
   serializedVersion: 2
   m_LocalRotation: {x: -0.5, y: -0.5, z: 0.5, w: 0.5}
-  m_LocalPosition: {x: -0.48714283, y: 0.46770006, z: 0.57033336}
+  m_LocalPosition: {x: -0.48714283, y: 0.468, z: 0.399}
   m_LocalScale: {x: 0.099495, y: 0.33165002, z: 0.10133139}
   m_ConstrainProportionsScale: 0
   m_Children: []

@@ -10,4 +10,12 @@ public class CarMove : MonoBehaviour
     {
         transform.Translate(Vector3.forward * direction * speed * Time.deltaTime, Space.World);
     }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.gameObject.tag == "DeathBarrier")
+        {
+            Destroy(gameObject);
+        }
+    }
 }

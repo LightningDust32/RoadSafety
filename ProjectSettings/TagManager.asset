@@ -6,6 +6,7 @@ TagManager:
   tags:
   - PreventCrash
   - PreventCrashTailgate
+  - DeathBarrier
   layers:
   - Default
   - TransparentFX

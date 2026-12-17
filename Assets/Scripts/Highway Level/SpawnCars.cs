@@ -128,11 +128,11 @@ public class SpawnCars : MonoBehaviour
 
             yield return new WaitForSeconds(delay);
 
-            SpawnVehicle(spawnPoint, direction);
+            SpawnVehicle(spawnPoint, direction, lane);
         }
     }
 
-    void SpawnVehicle(GameObject spawnPoint, int direction)
+    void SpawnVehicle(GameObject spawnPoint, int direction, int lane)
     {
         float randomTypeValue = Random.Range(0f, normalChance + speedingChance + tailgatingChance);
         float randomModelValue = Random.Range(0f, carChance + truckChance);
@@ -153,6 +153,8 @@ public class SpawnCars : MonoBehaviour
             type = CarType.tailgating;
         }
 
+
+
         // pick model
 
 
@@ -166,8 +168,24 @@ public class SpawnCars : MonoBehaviour
             model = CarModel.truck;
         }
 
+        switch (lane)
+        {
+            case 1:
+                previousSpawnedLeft1 = model;
+                break;
+            case 2:
+                previousSpawnedLeft2 = model;
+                break;
+            case 3:
+                previousSpawnedRight1 = model;
+                break;
+            case 4:
+                previousSpawnedRight2 = model;
+                break;
+        }
 
-        GameObject newCar = null;
+
+    GameObject newCar = null;
 
         if (direction == 1)
         {
