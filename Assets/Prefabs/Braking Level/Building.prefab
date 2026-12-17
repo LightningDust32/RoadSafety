@@ -909,7 +909,7 @@ GameObject:
   - component: {fileID: 128616733102646559}
   - component: {fileID: 8662928283432685461}
   m_Layer: 0
-  m_Name: Buiding
+  m_Name: Building
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
