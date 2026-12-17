@@ -29,6 +29,10 @@ public class SlidingMinigame : Minigame
     [SerializeField] private float maxScoringDistance = 30f;
     [SerializeField] private float autoFailDistance = 50f;
 
+    [Header("Starting Point")]
+    private Vector3 originalStart;
+    private bool storedStart;
+
     [Header("UI")]
     [SerializeField] private TMP_Text speedText;
 
@@ -72,6 +76,9 @@ public class SlidingMinigame : Minigame
 
     private void Start()
     {
+        originalStart = slidingObject.position;
+        storedStart = true;
+
         Initialise();
         StartMinigame();
 
@@ -81,7 +88,9 @@ public class SlidingMinigame : Minigame
     private void Update()
     {
         if (!IsActive || isStopped)
+        {
             return;
+        }
 
         timer += Time.deltaTime;
 
@@ -100,7 +109,9 @@ public class SlidingMinigame : Minigame
     protected override void OnInteract()
     {
         if (isBraking || isStopped)
+        {
             return;
+        }
 
         isBraking = true;
         holdTimer = 0f;
@@ -132,7 +143,9 @@ public class SlidingMinigame : Minigame
     private void MoveVehicle()
     {
         if (slidingObject == null)
+        {
             return;
+        }
 
         slidingObject.Translate(slideDirection.normalized * currentSpeed * Time.deltaTime, Space.World);
     }
@@ -140,7 +153,9 @@ public class SlidingMinigame : Minigame
     private void UpdateSpeedDisplay()
     {
         if (speedText == null)
+        {
             return;
+        }
 
         float speedMPH = currentSpeed / MPH_TO_METRES_PER_SECOND;
         speedText.text = $"{speedMPH:0} MPH";
@@ -149,7 +164,9 @@ public class SlidingMinigame : Minigame
     private void StopSliding()
     {
         if (isStopped)
+        {
             return;
+        }
 
         isStopped = true;
 
@@ -199,7 +216,12 @@ public class SlidingMinigame : Minigame
     {
         base.Initialise();
 
-        currentSpeed = GetStartingSpeed() * MPH_TO_METRES_PER_SECOND;
+        float startingSpeed = GetStartingSpeed();
+
+        currentSpeed = startingSpeed * MPH_TO_METRES_PER_SECOND;
+
+        SetStartPoint(startingSpeed);
+
         timer = 0f;
         holdTimer = 0f;
         score = 0f;
@@ -240,7 +262,10 @@ public class SlidingMinigame : Minigame
     private float GetStartingSpeed()
     {
         if (!isRepeating)
+        {
             return startingSpeedMPH;
+        }
+
 
         int repeatCount = StoppingSceneTracker.GetRepeatCount();
 
@@ -270,7 +295,9 @@ public class SlidingMinigame : Minigame
     private void MoveObstacle()
     {
         if (!obstacleActive)
+        {
             return;
+        }
 
         obstacle.transform.position = Vector3.MoveTowards(obstacle.transform.position, obstacleEndPosition, obstacleSpeed * Time.deltaTime);
 
@@ -292,7 +319,9 @@ public class SlidingMinigame : Minigame
     private void CheckForRepeatEvents()
     {
         if (!isRepeating)
+        {
             return;
+        }
 
         int repeatCount = StoppingSceneTracker.GetRepeatCount();
 
@@ -321,7 +350,10 @@ public class SlidingMinigame : Minigame
     private void CheckObstacleCollision(Collider other)
     {
         if (!IsActive || isStopped || !obstacleActive)
-            return;
+        { 
+            return; 
+        }
+
         if (other.transform == obstacle.transform || other.transform.IsChildOf(obstacle.transform))
         {
             HitObstacle();
@@ -339,5 +371,17 @@ public class SlidingMinigame : Minigame
         stoppingResult = StoppingResult.HitObstacle;
 
         CompleteMinigame();
+    }
+
+    private void SetStartPoint(float startingSpeed)
+    {
+        if(!isRepeating || !storedStart)
+        {
+            return;
+        }
+
+        float positionRatio = startingSpeed / 60f;
+
+        slidingObject.position = Vector3.Lerp(targetZone.transform.position, originalStart, positionRatio);
     }
 }
