@@ -73,9 +73,9 @@ public class SpawnCars : MonoBehaviour
             type = CarType.tailgating;
         }
 
-        Quaternion rotation = Quaternion.Euler(0, direction == 1 ? 0 : 180, 0);
+      //  Quaternion rotation = Quaternion.Euler(0, direction == 1 ? 0 : 180, 0);
 
-        GameObject newCar = Instantiate(car, spawnPoint.transform.position, rotation);
+        GameObject newCar = Instantiate(car, spawnPoint.transform.position, Quaternion.identity);
 
         newCar.GetComponent<CarClick>().carType = type.ToString();
 
