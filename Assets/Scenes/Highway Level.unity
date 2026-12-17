@@ -4162,6 +4162,63 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1001 &1114636543
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1845246838109846278, guid: 9a8f725319ae3084e9b6b40b7d03f547, type: 3}
+      propertyPath: m_Name
+      value: Cityside
+      objectReference: {fileID: 0}
+    - target: {fileID: 8524127472959227729, guid: 9a8f725319ae3084e9b6b40b7d03f547, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 79.39901
+      objectReference: {fileID: 0}
+    - target: {fileID: 8524127472959227729, guid: 9a8f725319ae3084e9b6b40b7d03f547, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.500004
+      objectReference: {fileID: 0}
+    - target: {fileID: 8524127472959227729, guid: 9a8f725319ae3084e9b6b40b7d03f547, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -329.69934
+      objectReference: {fileID: 0}
+    - target: {fileID: 8524127472959227729, guid: 9a8f725319ae3084e9b6b40b7d03f547, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8524127472959227729, guid: 9a8f725319ae3084e9b6b40b7d03f547, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8524127472959227729, guid: 9a8f725319ae3084e9b6b40b7d03f547, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8524127472959227729, guid: 9a8f725319ae3084e9b6b40b7d03f547, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8524127472959227729, guid: 9a8f725319ae3084e9b6b40b7d03f547, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8524127472959227729, guid: 9a8f725319ae3084e9b6b40b7d03f547, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8524127472959227729, guid: 9a8f725319ae3084e9b6b40b7d03f547, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 9a8f725319ae3084e9b6b40b7d03f547, type: 3}
 --- !u!1 &1126748571
 GameObject:
   m_ObjectHideFlags: 0
@@ -4494,11 +4551,16 @@ MonoBehaviour:
   rightSpawnPoint1: {fileID: 1853636497}
   rightSpawnPoint2: {fileID: 1318257444}
   car: {fileID: 3437955985183317672, guid: 1d6d2fd75b4f4c040a9d0bc086ff2d05, type: 3}
+  truck: {fileID: 0}
   normalChance: 70
   speedingChance: 20
   tailgatingChance: 10
-  minSpawnDelay: 3
-  maxSpawnDelay: 7
+  carChance: 90
+  truckChance: 10
+  minCarSpawnDelay: 3
+  maxCarSpawnDelay: 7
+  minTruckSpawnDelay: 12
+  maxTruckSpawnDelay: 8
   normalSpeed: {x: 5, y: 8}
   speedingSpeed: {x: 10, y: 14}
   tailgatingSpeed: {x: 6, y: 9}
@@ -7971,3 +8033,4 @@ SceneRoots:
   - {fileID: 730235838}
   - {fileID: 1216026324}
   - {fileID: 419319665}
+  - {fileID: 1114636543}

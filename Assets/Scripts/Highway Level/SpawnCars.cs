@@ -10,8 +10,9 @@ public class SpawnCars : MonoBehaviour
     [SerializeField] private GameObject rightSpawnPoint1;
     [SerializeField] private GameObject rightSpawnPoint2;
 
-    [Header("Car Prefab")]
+    [Header("Vehicle Prefabs")]
     [SerializeField] private GameObject car;
+    [SerializeField] private GameObject truck;
 
     public enum CarType
     {
@@ -20,51 +21,130 @@ public class SpawnCars : MonoBehaviour
         tailgating,
     }
 
+    public enum CarModel
+    {
+        car,
+        truck,
+        none,
+    }
+    CarModel previousSpawnedLeft1 = CarModel.none;
+    CarModel previousSpawnedLeft2 = CarModel.none;
+    CarModel previousSpawnedRight1 = CarModel.none;
+    CarModel previousSpawnedRight2 = CarModel.none;
+
     [Header("Car Spawn Chances")]
     [SerializeField] private float normalChance = 70f;
     [SerializeField] private float speedingChance = 20f;
     [SerializeField] private float tailgatingChance = 10f;
 
-    [Header("Spawn Delays")]
-    [SerializeField] private float minSpawnDelay = 3f;
-    [SerializeField] private float maxSpawnDelay = 7f;
+    [Header("Model Spawn Chances")]
+    [SerializeField] private float carChance = 90f;
+    [SerializeField] private float truckChance = 10f;
+
+    [Header("Spawn Car Delays")]
+    [SerializeField] private float minCarSpawnDelay = 3f;
+    [SerializeField] private float maxCarSpawnDelay = 7f;
+
+    [Header("Spawn Truck Delays")]
+    [SerializeField] private float minTruckSpawnDelay = 3f;
+    [SerializeField] private float maxTruckSpawnDelay = 7f;
 
     [Header("Car Speeds")]
     [SerializeField] private Vector2 normalSpeed = new Vector2(5f, 8f);
     [SerializeField] private Vector2 speedingSpeed = new Vector2(10f, 14f);
     [SerializeField] private Vector2 tailgatingSpeed = new Vector2(7f, 10f);
 
+    
+
     void Start()
     {
-        StartCoroutine(SpawnCarsAtPoint(leftSpawnPoint1, 1));
-        StartCoroutine(SpawnCarsAtPoint(leftSpawnPoint2, 1));
+        StartCoroutine(SpawnVehiclesAtPoint(leftSpawnPoint1, 1, 1));
+        StartCoroutine(SpawnVehiclesAtPoint(leftSpawnPoint2, 1, 2));
 
-        StartCoroutine(SpawnCarsAtPoint(rightSpawnPoint1, -1));
-        StartCoroutine(SpawnCarsAtPoint(rightSpawnPoint2, -1));
+        StartCoroutine(SpawnVehiclesAtPoint(rightSpawnPoint1, -1, 3));
+        StartCoroutine(SpawnVehiclesAtPoint(rightSpawnPoint2, -1, 4));
     }
 
-    IEnumerator SpawnCarsAtPoint(GameObject spawnPoint, int direction)
+    IEnumerator SpawnVehiclesAtPoint(GameObject spawnPoint, int direction, int lane)
     {
         while (true)
         {
-            float delay = Random.Range(minSpawnDelay, maxSpawnDelay);
+            float delay = 1;
+            switch (lane)
+            {
+                case 1:
+                    if (previousSpawnedLeft1 != CarModel.none)
+                    {
+                        if (previousSpawnedLeft1 == CarModel.car)
+                        {
+                            delay = Random.Range(minCarSpawnDelay, maxCarSpawnDelay);
+                        }
+                        else if (previousSpawnedLeft1 == CarModel.truck)
+                        {
+                            delay = Random.Range(minTruckSpawnDelay, maxTruckSpawnDelay);
+                        }
+                    }
+                    break;
+                case 2:
+                    if (previousSpawnedLeft2 != CarModel.none)
+                    {
+                        if (previousSpawnedLeft2 == CarModel.car)
+                        {
+                            delay = Random.Range(minCarSpawnDelay, maxCarSpawnDelay);
+                        }
+                        else if (previousSpawnedLeft2 == CarModel.truck)
+                        {
+                            delay = Random.Range(minTruckSpawnDelay, maxTruckSpawnDelay);
+                        }
+                    }
+                    break;
+                case 3:
+                    if (previousSpawnedRight1 != CarModel.none)
+                    {
+                        if (previousSpawnedRight1 == CarModel.car)
+                        {
+                            delay = Random.Range(minCarSpawnDelay, maxCarSpawnDelay);
+                        }
+                        else if (previousSpawnedRight1 == CarModel.truck)
+                        {
+                            delay = Random.Range(minTruckSpawnDelay, maxTruckSpawnDelay);
+                        }
+                    }
+                    break;
+                case 4:
+                    if (previousSpawnedRight2 != CarModel.none)
+                    {
+                        if (previousSpawnedRight2 == CarModel.car)
+                        {
+                            delay = Random.Range(minCarSpawnDelay, maxCarSpawnDelay);
+                        }
+                        else if (previousSpawnedRight2 == CarModel.truck)
+                        {
+                            delay = Random.Range(minTruckSpawnDelay, maxTruckSpawnDelay);
+                        }
+                    }
+                    break;
+            }
+
             yield return new WaitForSeconds(delay);
 
-            SpawnCar(spawnPoint, direction);
+            SpawnVehicle(spawnPoint, direction);
         }
     }
 
-    void SpawnCar(GameObject spawnPoint, int direction)
+    void SpawnVehicle(GameObject spawnPoint, int direction)
     {
-        float randomValue = Random.Range(0f, normalChance + speedingChance + tailgatingChance);
+        float randomTypeValue = Random.Range(0f, normalChance + speedingChance + tailgatingChance);
+        float randomModelValue = Random.Range(0f, carChance + truckChance);
 
         CarType type;
 
-        if (randomValue < normalChance)
+        // pick type
+        if (randomTypeValue < normalChance)
         {
             type = CarType.normal;
         }
-        else if (randomValue < normalChance + speedingChance)
+        else if (randomTypeValue < normalChance + speedingChance)
         {
             type = CarType.speeding;
         }
@@ -72,15 +152,45 @@ public class SpawnCars : MonoBehaviour
         {
             type = CarType.tailgating;
         }
+
+        // pick model
+
+
+        CarModel model = CarModel.none;
+        if (randomModelValue < carChance)
+        {
+            model = CarModel.car;
+        }
+        else if (randomModelValue < carChance + truckChance)
+        {
+            model = CarModel.truck;
+        }
+
+
         GameObject newCar = null;
-      //  Quaternion rotation = Quaternion.Euler(0, direction == 1 ? 0 : 180, 0);
+
         if (direction == 1)
         {
-            newCar = Instantiate(car, spawnPoint.transform.position, Quaternion.identity);
+            if (model == CarModel.car)
+            {
+                newCar = Instantiate(car, spawnPoint.transform.position, Quaternion.identity);
+            }
+            else if (model == CarModel.truck)
+            {
+                newCar = Instantiate(truck, spawnPoint.transform.position, Quaternion.identity);
+            }
+
         }
         else if (direction == -1)
         {
-            newCar = Instantiate(car, spawnPoint.transform.position, Quaternion.Euler(0f, 180f, 0f));
+            if (model == CarModel.car)
+            {
+                newCar = Instantiate(car, spawnPoint.transform.position, Quaternion.Euler(0f, 180f, 0f));
+            }
+            else if (model == CarModel.truck)
+            {
+                newCar = Instantiate(truck, spawnPoint.transform.position, Quaternion.Euler(0f, 180f, 0f));
+            }
         }
 
 
