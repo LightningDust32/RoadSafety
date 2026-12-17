@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 6004239274398861260}
   - component: {fileID: 8318832434459821464}
   m_Layer: 0
-  m_Name: Cube
+  m_Name: CarRoof
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -151,6 +151,7 @@ GameObject:
   - component: {fileID: 7074566101836596459}
   - component: {fileID: 2876045931135899699}
   - component: {fileID: 4591810104652349863}
+  - component: {fileID: 644004930705285005}
   m_Layer: 0
   m_Name: Car
   m_TagString: Untagged
@@ -296,6 +297,30 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CarClick
   carType: 
+--- !u!114 &644004930705285005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3844597892576095156}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 840d7fa929fdf6e43be8bc05419e389e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RandomColor
+  carParts:
+  - {fileID: 3844597892576095156}
+  - {fileID: 2073899230441848052}
+  colors:
+  - {r: 0.9056604, g: 0.12388753, b: 0.12388753, a: 0}
+  - {r: 0.9150943, g: 0.710668, b: 0.10791205, a: 0}
+  - {r: 0.9811321, g: 0.9811321, b: 0.9811321, a: 0}
+  - {r: 0.09433961, g: 0.09211462, b: 0.09211462, a: 0}
+  - {r: 0.21586864, g: 0.7264151, b: 0.711419, a: 0}
+  - {r: 0.33463565, g: 0.8490566, b: 0.16420433, a: 0}
+  - {r: 0.18155926, g: 0.31140834, b: 0.754717, a: 0}
+  - {r: 0.7408339, g: 0.18039215, b: 0.7529412, a: 0}
 --- !u!1 &4336719566961149457
 GameObject:
   m_ObjectHideFlags: 0
