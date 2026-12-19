@@ -58,6 +58,13 @@ public class SlidingMinigame : Minigame
     [SerializeField, Range(0f, 0.2f)] private float fogIntensity = 0.05f;
     [SerializeField, TextArea] private string fogLesson;
 
+    [Header("Rain Event")]
+    [SerializeField] private int rainTriggerRun = 3;
+    [SerializeField, Range(0.1f, 1f)]
+    private float rainGripMultiplier = 0.6f;
+    [SerializeField, TextArea] private string rainLesson;
+    [SerializeField] private GameObject rainEffect;
+
     private const float MPH_TO_METRES_PER_SECOND = 0.44704f;
 
     private float currentSpeed;
@@ -335,6 +342,10 @@ public class SlidingMinigame : Minigame
         {
             ActivateFog();
         }
+        else if (repeatCount == rainTriggerRun)
+        {
+            ActivateRain();
+        }
     }
 
     private void OnTriggerEnter(Collider other)
@@ -383,5 +394,16 @@ public class SlidingMinigame : Minigame
         float positionRatio = startingSpeed / 60f;
 
         slidingObject.position = Vector3.Lerp(targetZone.transform.position, originalStart, positionRatio);
+    }
+
+    private void ActivateRain()
+    {
+        gentleDeceleration *= rainGripMultiplier;
+        hardDeceleration *= rainGripMultiplier;
+
+        if (rainEffect != null)
+            rainEffect.SetActive(true);
+
+        UIManager.instance.SetLesson(rainLesson);
     }
 }
