@@ -81,8 +81,15 @@ public class SlidingMinigame : Minigame
     public float GetScore() => score;
     public StoppingResult GetStoppingResult() => stoppingResult;
 
+    // Custom level settings
+    private bool pedestrianEnabled;
+    private bool fogEnabled;
+    private bool rainEnabled;
+
     private void Start()
     {
+        LoadLevelSettings();
+
         originalStart = slidingObject.position;
         storedStart = true;
 
@@ -326,23 +333,20 @@ public class SlidingMinigame : Minigame
     private void CheckForRepeatEvents()
     {
         if (!isRepeating)
-        {
             return;
-        }
 
         int repeatCount = StoppingSceneTracker.GetRepeatCount();
 
-        if (repeatCount == pedestrianTriggerRun)
+        if (pedestrianEnabled && repeatCount == pedestrianTriggerRun)
         {
             ActivateObstacle();
-
             UIManager.instance.SetLesson(pedestrianLesson);
         }
-        else if (repeatCount == fogTriggerRun)
+        else if (fogEnabled && repeatCount == fogTriggerRun)
         {
             ActivateFog();
         }
-        else if (repeatCount == rainTriggerRun)
+        else if (rainEnabled && repeatCount == rainTriggerRun)
         {
             ActivateRain();
         }
@@ -405,5 +409,29 @@ public class SlidingMinigame : Minigame
             rainEffect.SetActive(true);
 
         UIManager.instance.SetLesson(rainLesson);
+    }
+
+    private void LoadLevelSettings()
+    {
+        int mode = SlidingLevelSettings.Mode;
+
+        isRepeating = mode != 0;
+
+        pedestrianEnabled = false;
+        fogEnabled = false;
+        rainEnabled = false;
+
+        if (mode == 1)
+        {
+            pedestrianEnabled = true;
+            fogEnabled = true;
+            rainEnabled = true;
+        }
+        else if (mode == 2)
+        {
+            pedestrianEnabled = SlidingLevelSettings.PedestrianEnabled;
+            fogEnabled = SlidingLevelSettings.FogEnabled;
+            rainEnabled = SlidingLevelSettings.RainEnabled;
+        }
     }
 }
