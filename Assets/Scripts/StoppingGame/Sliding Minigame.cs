@@ -283,7 +283,7 @@ public class SlidingMinigame : Minigame
 
         int repeatCount = StoppingSceneTracker.GetRepeatCount();
 
-        return Mathf.Min(20f + (repeatCount * 10f), 60f);
+        return Mathf.Min(SlidingLevelSettings.CustomSpeed + (repeatCount * 10f), 60f);
     }
 
     public void ActivateObstacle()

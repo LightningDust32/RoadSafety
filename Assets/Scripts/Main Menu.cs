@@ -47,8 +47,11 @@ public class MainMenu : MonoBehaviour
         speed += 10;
 
         if (speed > 60)
-            speed = 20;
+        { 
+            speed = 20; 
+        }
 
+        Debug.Log("Speed: " + speed);
         SlidingLevelSettings.SetCustomSpeed(speed);
     }
 
